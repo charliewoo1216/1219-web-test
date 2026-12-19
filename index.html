@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>간단한 웹 페이지</title>
+  <style>
+    :root {
+      --bg: #f7f7f4;
+      --surface: #ffffff;
+      --text: #1f2328;
+      --muted: #6b7280;
+      --accent: #2f6f5e;
+      --border: #e4e4df;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #15181b;
+        --surface: #1e2226;
+        --text: #e8eaed;
+        --muted: #9aa3ad;
+        --accent: #6fc3aa;
+        --border: #2c3238;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Malgun Gothic", system-ui, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    nav a {
+      margin-left: 20px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    nav a:first-child { margin-left: 0; }
+    nav a:hover { color: var(--accent); }
+
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+
+    .hero p {
+      margin: 0 auto 28px;
+      max-width: 520px;
+      color: var(--muted);
+    }
+
+    .button {
+      display: inline-block;
+      padding: 11px 24px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--surface);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .button:hover { opacity: 0.88; }
+
+    #message {
+      min-height: 1.6em;
+      margin-top: 16px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    section { padding: 40px 0; }
+
+    section h2 {
+      margin: 0 0 20px;
+      font-size: 1.4rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a class="logo" href="#">My Page</a>
+      <nav>
+        <a href="#about">소개</a>
+        <a href="#features">특징</a>
+        <a href="#contact">연락처</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <h1>안녕하세요, 반갑습니다</h1>
+      <p>HTML, CSS, JavaScript만으로 만든 간단한 웹 페이지입니다. 내용을 자유롭게 바꿔서 사용하세요.</p>
+      <button class="button" id="helloButton" type="button">눌러 보기</button>
+      <div id="message" aria-live="polite"></div>
+    </div>
+
+    <section id="about">
+      <h2>소개</h2>
+      <p>이 페이지는 헤더, 본문, 카드 목록, 푸터로 이루어진 기본 구조를 보여 줍니다. 파일 하나로 동작하며 별도의 설치가 필요하지 않습니다.</p>
+    </section>
+
+    <section id="features">
+      <h2>특징</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>단일 파일</h3>
+          <p>index.html 하나에 구조, 스타일, 동작이 모두 들어 있습니다.</p>
+        </div>
+        <div class="card">
+          <h3>반응형</h3>
+          <p>화면 너비에 맞춰 카드 배치가 자동으로 바뀝니다.</p>
+        </div>
+        <div class="card">
+          <h3>다크 모드</h3>
+          <p>시스템 설정에 따라 밝은 화면과 어두운 화면이 전환됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>연락처</h2>
+      <p>이메일: <a href="mailto:hello@example.com" style="color: var(--accent);">hello@example.com</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">&copy; <span id="year"></span> My Page</div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    let count = 0;
+    document.getElementById("helloButton").addEventListener("click", function () {
+      count += 1;
+      document.getElementById("message").textContent = "버튼을 " + count + "번 눌렀습니다.";
+    });
+  </script>
+</body>
+</html>
